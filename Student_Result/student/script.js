@@ -9,7 +9,7 @@
  * Replace this placeholder with your deployed Google Apps
  * Script Web App URL ending in /exec.
  */
-const API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_EXEC_URL_HERE";
+const API_URL = "https://script.google.com/macros/s/AKfycbx0qjSIzPfWQDxXh26eG12Wf3lnPaZRmYIk_S3CPlmizh7UiUogUV67QOZBQU5nBopgnA/exec";
 
 let sessionToken = "";
 let courseSheet = "";
