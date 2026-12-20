@@ -1,20 +1,36 @@
+
+/* =========================================================
+   DDU STUDENT RESULT PORTAL
+   Main Stylesheet
+   ========================================================= */
+
 /* =========================
-   Student Result Portal
-   Main stylesheet
+   GENERAL LAYOUT
    ========================= */
 
 body {
     background: #f3f6fa;
+    color: #243447;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
 }
 
 .shell {
     max-width: 900px;
     margin: 38px auto;
+    padding-left: 16px;
+    padding-right: 16px;
 }
+
+
+/* =========================
+   CARDS AND PANELS
+   ========================= */
 
 .panel {
     border: 0;
     border-radius: 16px;
+    background: #ffffff;
     box-shadow: 0 8px 28px #172b4d12;
 }
 
@@ -27,15 +43,125 @@ body {
     color: #64748b;
 }
 
-.score {
-    font-weight: 700;
+
+/* =========================
+   FORM CONTROLS
+   ========================= */
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border-radius: 8px;
+    border-color: #d6deea;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #3976bd;
+    box-shadow: 0 0 0 0.2rem #3976bd20;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #34465a;
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.btn {
+    min-height: 42px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   ALERT MESSAGES
+   ========================= */
+
+.alert {
+    border-radius: 8px;
+    font-size: 0.92rem;
+}
+
+
+/* =========================
+   STUDENT PROFILE
+   ========================= */
+
+#profile {
+    padding-top: 10px;
+}
+
+#profile .fw-semibold {
+    color: #263b53;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   ASSESSMENT TABLE
+   ========================= */
+
+.table {
+    margin-bottom: 0;
 }
 
 .table thead th {
     background: #edf3fa;
+    color: #173b67;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-/* Keep the portal comfortable on smaller screens. */
+.table td {
+    vertical-align: middle;
+}
+
+.score {
+    font-weight: 700;
+    color: #173b67;
+}
+
+
+/* =========================
+   PASSWORD SETUP PANEL
+   ========================= */
+
+#passwordSetupPanel {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#passwordSetupTitle {
+    color: #173b67;
+    font-weight: 700;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    line-height: 1.6;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+   ========================= */
+
 @media (max-width: 576px) {
     .shell {
         margin-top: 20px;
@@ -44,5 +170,22 @@ body {
 
     .panel {
         border-radius: 12px;
+        padding: 20px !important;
+    }
+
+    .brand {
+        font-size: 1.35rem !important;
+    }
+
+    h4 {
+        font-size: 1.2rem;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        min-height: 44px;
     }
 }
