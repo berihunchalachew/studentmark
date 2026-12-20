@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Portal</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Application CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container shell">
+        <!-- Portal Header -->
+        <header class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <div class="brand fs-3">Student Result Portal</div>
+                <div class="muted">Secure academic result access</div>
+            </div>
+            <span class="badge text-bg-primary">DDU</span>
+        </header>
+
+        <!-- Student Login -->
+        <section id="loginPanel" class="card panel p-4">
+            <h4 class="mb-3">Student Login</h4>
+            <div id="loginAlert" aria-live="polite"></div>
+
+            <label for="course" class="form-label">Course / Section</label>
+            <select id="course" class="form-select mb-3">
+                <option value="">Loading courses...</option>
+            </select>
+
+            <label for="studentId" class="form-label">Student ID</label>
+            <input
+                id="studentId"
+                class="form-control mb-3"
+                autocomplete="username"
+            >
+
+            <label for="password" class="form-label">
+                Password (for returning students)
+            </label>
+            <input
+                id="password"
+                type="password"
+                class="form-control mb-3"
+                autocomplete="current-password"
+            >
+
+            <button id="passwordLogin" class="btn btn-outline-primary w-100 mb-2">
+                Sign in with Password
+            </button>
+
+            <div class="text-center small text-secondary mb-2">
+                First login or forgot password?
+            </div>
+
+            <button id="sendOtp" class="btn btn-primary w-100">
+                Send OTP to Telegram
+            </button>
+
+            <div class="form-text mt-2">
+                Your Telegram account must first be verified by an administrator.
+            </div>
+
+            <!-- OTP Verification -->
+            <div id="otpArea" class="mt-3 d-none">
+                <label for="otp" class="form-label">6-digit OTP</label>
+                <input
+                    id="otp"
+                    class="form-control mb-2"
+                    inputmode="numeric"
+                    maxlength="6"
+                    autocomplete="one-time-code"
+                >
+                <button id="verifyOtp" class="btn btn-success w-100">
+                    Verify and Sign In
+                </button>
+            </div>
+        </section>
+
+        <!-- Student Result -->
+        <section id="resultPanel" class="d-none">
+            <!-- Student Profile -->
+            <div class="card panel p-4 mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1">Student Result</h4>
+                        <div id="studentName" class="muted"></div>
+                    </div>
+                    <button id="logout" class="btn btn-outline-secondary btn-sm">
+                        Logout
+                    </button>
+                </div>
+                <div id="profile" class="row g-3 mt-2"></div>
+            </div>
+
+            <!-- Assessment Results -->
+            <div class="card panel p-4 mb-3">
+                <h5>Assessment Results</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead>
+                            <tr>
+                                <th>Assessment</th>
+                                <th>Mark / Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assessmentRows"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="card panel p-4">
+                <h5>Change Password</h5>
+                <div id="pwAlert" aria-live="polite"></div>
+                <div class="row g-2">
+                    <div class="col-md-8">
+                        <label for="newPassword" class="visually-hidden">
+                            New password
+                        </label>
+                        <input
+                            id="newPassword"
+                            type="password"
+                            class="form-control"
+                            placeholder="New password (minimum 8 characters)"
+                            autocomplete="new-password"
+                        >
+                    </div>
+                    <div class="col-md-4">
+                        <button id="changePassword" class="btn btn-outline-primary w-100">
+                            Update Password
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center muted small mt-4">
+            If your Telegram account is not linked, contact your department administrator.
+        </footer>
+    </main>
+
+    <!-- Application JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
