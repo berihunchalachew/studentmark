@@ -7,7 +7,7 @@
  * Replace this placeholder with your deployed Google Apps
  * Script Web App URL ending in /exec.
  */
-const API_URL = "https://script.google.com/macros/s/AKfycbx0qjSIzPfWQDxXh26eG12Wf3lnPaZRmYIk_S3CPlmizh7UiUogUV67QOZBQU5nBopgnA/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyiR2kn71wLotFgOoSmw0NH_dmKbaZMvBv53tiqkZ141C46ZjwPELt9HMHDEq2ysYy_DQ/exec";
 
 let adminToken = "";
 let role = "";
